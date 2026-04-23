@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>IDE</title>
+    <link rel="stylesheet" href="/static/style.css">
+
+    <!-- SOCKET -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/socket.io/4.0.1/socket.io.js"></script>
+
+    <!-- AUTO JOIN -->
+    <script>
+    window.addEventListener("load", function() {
+        const params = new URLSearchParams(window.location.search);
+        const room = params.get("room");
+
+        if (room) {
+            document.getElementById("room").value = room;
+            if (typeof joinRoom === "function") {
+                joinRoom();
+            }
+        }
+    });
+    </script>
+</head>
+
+<body class="ide-body">
+
+<h2>👋 Welcome {{user}}</h2>
+<a href="/logout">Logout</a>
+
+<h3>💻 Code Editor</h3>
+
+<!-- ROOM -->
+<input id="room" placeholder="Room ID">
+<button onclick="joinRoom()">Join</button>
+<button onclick="generateRoom()">Generate</button>
+<button onclick="copyRoom()">Copy</button>
+
+<br><br>
+
+<!-- NEW TOGGLE BUTTON -->
+<button onclick="toggleLayout()">🔄 Toggle Layout</button>
+
+<br><br>
+
+<!-- EXISTING STRUCTURE -->
+<textarea id="code">print("Hello World")</textarea>
+<br>
+<button onclick="runCode()">▶ Run Code</button>
+
+<h3>📤 Output</h3>
+<pre id="output"></pre>
+
+<h3>💬 Comments</h3>
+<div id="comments"></div>
+
+<input id="commentInput" placeholder="Write comment...">
+<button onclick="sendComment()">Send</button>
+
+<script src="/static/script.js"></script>
+
+</body>
+</html>
